@@ -1,0 +1,27 @@
+package com.example.hola.demo.CONTROLLER;
+
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.Map;
+
+@RequestMapping("api/v1")
+@RestController
+public class holaMundo {
+
+    @GetMapping("/Hola")
+    public String holaMundo(){
+        return "Hola Mundo....!!!!";
+    }
+
+    @GetMapping("/Hello")
+    public String helloWorld(){
+        return "Hello World....!!!!";
+    }
+
+    @PostMapping("/saludo")
+    public ResponseEntity<String> recibirSaludo(@RequestBody Map<String, String> body){
+        String nombre = body.get("nombre");
+        return ResponseEntity.ok(  "Hola, " + nombre+ "mensaje recibido");
+    }
+}
